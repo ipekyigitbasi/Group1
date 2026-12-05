@@ -1,0 +1,157 @@
+/* style.css [Kişi 3] - bütün sitenin tek stil dosyası */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5efe9;
+    margin: 0;
+}
+
+/* Üst menü */
+.header {
+    background-color: #8a5a44;
+    padding: 15px;
+}
+
+.header a {
+    color: white;
+    margin-right: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 30px;
+}
+
+.content {
+    padding: 20px;
+}
+
+/* Login ve Register kutusu */
+.box {
+    background-color: white;
+    width: 300px;
+    margin: 60px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+/* Butonlar ve linkli butonlar */
+button, .button {
+    background-color: #8a5a44;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.small {
+    background-color: gray;
+    padding: 4px 8px;
+}
+
+.inline {
+    display: inline;
+}
+
+.error {
+    color: red;
+}
+
+input[type=text], input[type=password], select {
+    padding: 5px;
+}
+
+/* Kıyafet kartları */
+.card, .choice, .small-card {
+    display: inline-block;
+    vertical-align: top;
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 5px;
+    width: 160px;
+    text-align: center;
+}
+
+.card img, .choice img, .small-card img, .preview-box img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+}
+
+.no-photo {
+    width: 140px;
+    height: 140px;
+    line-height: 140px;
+    background-color: #ddd;
+    color: gray;
+    margin: auto;
+}
+
+.small-card {
+    width: 120px;
+}
+
+.small-card img, .small-card .no-photo {
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+}
+
+/* Add / Edit formu */
+.form {
+    background-color: white;
+    padding: 20px;
+    width: 350px;
+}
+
+#preview {
+    width: 150px;
+}
+
+/* Outfit Builder önizleme kutusu */
+.preview-box {
+    background-color: white;
+    border: 2px dashed #8a5a44;
+    padding: 10px;
+}
+
+.preview-box span {
+    display: inline-block;
+    margin: 5px;
+}
+
+/* Saved Outfits */
+.outfit {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+/* Stats */
+.stat {
+    display: inline-block;
+    background-color: white;
+    padding: 15px 25px;
+    margin-right: 10px;
+    text-align: center;
+}
+
+table {
+    background-color: white;
+    border-collapse: collapse;
+}
+
+td, th {
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+}
+
+.bar {
+    background-color: #8a5a44;
+    height: 15px;
+}

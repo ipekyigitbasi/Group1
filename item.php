@@ -23,6 +23,7 @@ if (isset($_POST['delete_id'])) {
     $item = mysqli_fetch_assoc($result);
 
     if ($item) {
+        // Bu kıyafetin kullanıldığı kombinler de silinir (veritabanında ON DELETE CASCADE)
         mysqli_query($conn, "DELETE FROM items WHERE id = $id");
 
         // Fotoğraf dosyasını da sil
@@ -171,7 +172,7 @@ include "header.php";
         <img id="preview" style="display: none;">
     <?php } ?>
 
-    <p><button type="submit">Save</button> <a href="wardrobe.php">Cancel</a></p>
+    <p><input type="submit" value="SAVE"> <a href="wardrobe.php">Cancel</a></p>
 </form>
 
 <script>

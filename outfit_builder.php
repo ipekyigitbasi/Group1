@@ -29,12 +29,9 @@ if (isset($_POST['outfit_name'])) {
     } elseif (mysqli_num_rows($result) != 3) {
         $error = "Please choose a top, a bottom and shoes.";
     } else {
-        // Önce kombini kaydet, sonra parçalarını
-        mysqli_query($conn, "INSERT INTO outfits (user_id, name) VALUES ($user_id, '$name')");
-        $outfit_id = mysqli_insert_id($conn);
-
-        mysqli_query($conn, "INSERT INTO outfit_items (outfit_id, item_id)
-            VALUES ($outfit_id, $top), ($outfit_id, $bottom), ($outfit_id, $shoes)");
+        // Kombini üç parçasıyla birlikte tek satır olarak kaydet (henüz 0 kez giyildi)
+        mysqli_query($conn, "INSERT INTO outfits (user_id, name, top_id, bottom_id, shoes_id, worn_count)
+            VALUES ($user_id, '$name', $top, $bottom, $shoes, 0)");
 
         header("Location: outfits.php");
         exit;
@@ -55,7 +52,7 @@ include "header.php";
     <span id="preview-bottom">Bottom?</span>
     <span id="preview-shoes">Shoes?</span>
     <br>
-    <button type="button" id="random">Random outfit</button>
+    <input type="button" id="random" value="Random outfit">
 </div>
 
 <form method="post">
@@ -89,7 +86,7 @@ foreach ($categories as $category) {
 ?>
 
     <p>Outfit name: <input type="text" name="outfit_name" required>
-       <button type="submit">Save Outfit</button></p>
+       <input type="submit" value="Save Outfit"></p>
 </form>
 
 <script>

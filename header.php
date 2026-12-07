@@ -9,7 +9,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Digital Wardrobe</title>
     <link rel="stylesheet" href="style.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- jQuery proje klasöründe duruyor, internet olmasa da çalışır -->
+    <script src="jquery.min.js"></script>
 </head>
 <body>
 
@@ -20,7 +21,8 @@
     <a href="outfit_builder.php">Outfit Builder</a>
     <a href="outfits.php">Saved Outfits</a>
     <a href="stats.php">Stats</a>
-    <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['username']); ?>)</a>
+    <span class="welcome">Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?>!</span>
+    <a href="logout.php">Logout</a>
 </div>
 
 <div class="content">

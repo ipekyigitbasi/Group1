@@ -11,9 +11,6 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id = (int) $_SESSION['user_id'];
 
-// Sadece bu kullanıcının kıyafetleri, en yeniler önce
-$result = mysqli_query($conn, "SELECT * FROM items WHERE user_id = $user_id ORDER BY id DESC");
-
 include "header.php";
 ?>
 
@@ -21,7 +18,7 @@ include "header.php";
 
 <p><a href="item.php" class="button">+ Add Item</a></p>
 
-<!-- Filtreler (aşağıdaki jQuery kodu çalıştırıyor) -->
+<!-- Filtreler (sayfanın altındaki jQuery kodu çalıştırıyor) -->
 <p>
     <select id="filter-category">
         <option value="">All categories</option>
@@ -57,34 +54,39 @@ include "header.php";
     </select>
 </p>
 
-<?php if (mysqli_num_rows($result) == 0) { ?>
-    <p>Your wardrobe is empty. Add your first item!</p>
-<?php } ?>
+<?php
+// Sadece bu kullanıcının kıyafetleri, en yeniler önce
+$result = mysqli_query($conn, "SELECT * FROM items WHERE user_id = $user_id ORDER BY id DESC");
 
-<?php while ($item = mysqli_fetch_assoc($result)) { ?>
-    <!-- data-... bilgileri filtre için -->
-    <div class="card" data-category="<?php echo $item['category']; ?>"
-         data-color="<?php echo $item['color']; ?>" data-season="<?php echo $item['season']; ?>">
+if (mysqli_num_rows($result) == 0) {
+    echo "<p>Your wardrobe is empty. Add your first item!</p>";
+}
 
-        <?php if ($item['photo'] != "") { ?>
-            <img src="uploads/<?php echo $item['photo']; ?>">
-        <?php } else { ?>
-            <div class="no-photo">No photo</div>
-        <?php } ?>
+while ($row = mysqli_fetch_assoc($result)) {
+    // data-... bilgileri filtre için
+    echo "<div class='card' data-category='" . $row["category"] . "' data-color='" . $row["color"] .
+         "' data-season='" . $row["season"] . "'>";
 
-        <b><?php echo htmlspecialchars($item['name']); ?></b><br>
-        <small>
-            <?php echo $item['category'] . " - " . $item['color'] . " - " . $item['season']; ?>
-        </small><br>
+    if ($row["photo"] != "") {
+        echo "<img src='uploads/" . $row["photo"] . "'>";
+    } else {
+        echo "<div class='no-photo'>No photo</div>";
+    }
 
-        <a href="item.php?id=<?php echo $item['id']; ?>">Edit</a>
+    echo "<b>" . htmlspecialchars($row["name"]) . "</b><br>";
+    echo "<small>" . $row["category"] . " - " . $row["color"] . " - " . $row["season"] . "</small><br>";
 
-        <form method="post" action="item.php" class="inline" onsubmit="return confirm('Delete this item?');">
-            <input type="hidden" name="delete_id" value="<?php echo $item['id']; ?>">
-            <button type="submit" class="small">Delete</button>
-        </form>
-    </div>
-<?php } ?>
+    // Edit linki ve Delete butonu (ikisi de item.php'ye gider)
+    echo "<a href='item.php?id=" . $row["id"] . "'>Edit</a> ";
+    echo "<form method='post' action='item.php' class='inline'
+          onsubmit=\"return confirm('Delete this item?');\">";
+    echo "<input type='hidden' name='delete_id' value='" . $row["id"] . "'>";
+    echo "<input type='submit' value='Delete' class='small'>";
+    echo "</form>";
+
+    echo "</div>";
+}
+?>
 
 <script>
 // Bir filtre değişince kartları göster / gizle

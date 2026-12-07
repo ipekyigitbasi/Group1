@@ -13,4 +13,4 @@ Yapay zekâ görselleri: aracın adı + kullanılan prompt
 | images/login.png | Login sayfası | Yapay zekâ (araç adı) | Prompt: "..." |
 
 ## Kullanılan kütüphaneler
-- jQuery 3.7.1 — header.php içinde code.jquery.com adresinden yükleniyor
+- jQuery 3.7.1 — proje klasöründe jquery.min.js (jquery.com)

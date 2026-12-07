@@ -1,6 +1,6 @@
 <?php
 // index.php [Kişi 2]
-// Login sayfası. localhost/group1 açılınca ilk bu sayfa gelir.
+// Login sayfası. localhost/Group1 açılınca ilk bu sayfa gelir.
 include "db.php";
 
 // Zaten giriş yaptıysa direkt gardıroba git
@@ -24,11 +24,21 @@ if (isset($_POST['username'])) {
     if ($user && password_verify($password, $user['password'])) {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];
+
+        // Cookie: kullanıcı adını 30 gün hatırla, bir dahaki girişte kutuya otomatik gelsin
+        setcookie("user", $user['username'], time() + 60 * 60 * 24 * 30, "/");
+
         header("Location: wardrobe.php");
         exit;
     } else {
         $error = "Wrong username or password.";
     }
+}
+
+// Cookie varsa kullanıcı adı kutusu dolu gelsin
+$remembered = "";
+if (isset($_COOKIE['user'])) {
+    $remembered = htmlspecialchars($_COOKIE['user']);
 }
 ?>
 <!DOCTYPE html>
@@ -43,14 +53,29 @@ if (isset($_POST['username'])) {
 
 <div class="box">
     <h1>Digital Wardrobe</h1>
-    <h2>Login</h2>
+    <h2>LOGIN</h2>
 
-    <?php if ($error != "") { echo "<p class='error'>$error</p>"; } ?>
+    <?php
+    if ($error != "") {
+        echo "<p class='error'>$error</p>";
+    }
+    ?>
 
-    <form method="post">
-        <p>Username:<br><input type="text" name="username" required></p>
-        <p>Password:<br><input type="password" name="password" required></p>
-        <p><button type="submit">Login</button></p>
+    <form name="loginform" method="post">
+        <table>
+            <tr>
+                <td>USERNAME</td>
+                <td><input type="text" name="username" value="<?php echo $remembered; ?>" required></td>
+            </tr>
+            <tr>
+                <td>PASSWORD</td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><input type="submit" value="LOGIN"></td>
+            </tr>
+        </table>
     </form>
 
     <p>No account? <a href="register.php">Register</a></p>

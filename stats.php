@@ -1,6 +1,6 @@
 <?php
 // stats.php [Kişi 4]
-// Stats: toplam sayılar ve her parçanın kaç kez giyildiği (CSS çubuk grafik).
+// Stats: toplam sayılar, kombinlerin ve kıyafetlerin kaç kez giyildiği.
 include "db.php";
 
 if (!isset($_SESSION['user_id'])) {
@@ -10,32 +10,17 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id = (int) $_SESSION['user_id'];
 
-// Toplam kıyafet sayısı
+// Toplam kıyafet sayısı (COUNT)
 $result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM items WHERE user_id = $user_id");
-$total_items = mysqli_fetch_assoc($result)['total'];
+$row = mysqli_fetch_assoc($result);
+$total_items = $row["total"];
 
-// Toplam kombin sayısı
-$result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM outfits WHERE user_id = $user_id");
-$total_outfits = mysqli_fetch_assoc($result)['total'];
-
-// Toplam giyim sayısı
-$result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM wear_logs
-    JOIN outfits ON outfits.id = wear_logs.outfit_id WHERE outfits.user_id = $user_id");
-$total_worn = mysqli_fetch_assoc($result)['total'];
-
-// Her kıyafet kaç kez giyildi? (kıyafet -> kombin -> giyim kaydı)
-// LEFT JOIN: hiç giyilmeyenler de 0 ile listelensin
-$items = mysqli_query($conn, "SELECT items.name, COUNT(wear_logs.id) AS worn
-    FROM items
-    LEFT JOIN outfit_items ON outfit_items.item_id = items.id
-    LEFT JOIN wear_logs ON wear_logs.outfit_id = outfit_items.outfit_id
-    WHERE items.user_id = $user_id
-    GROUP BY items.id, items.name
-    ORDER BY worn DESC");
-
-// Kategoriye göre kıyafet sayısı
-$categories = mysqli_query($conn, "SELECT category, COUNT(*) AS total FROM items
-    WHERE user_id = $user_id GROUP BY category");
+// Toplam kombin sayısı (COUNT) ve toplam giyilme (SUM)
+$result = mysqli_query($conn, "SELECT COUNT(*) AS total, SUM(worn_count) AS worn
+    FROM outfits WHERE user_id = $user_id");
+$row = mysqli_fetch_assoc($result);
+$total_outfits = $row["total"];
+$total_worn = (int) $row["worn"]; // hiç kombin yoksa SUM boş gelir, (int) ile 0 yapıyoruz
 
 include "header.php";
 ?>
@@ -48,29 +33,66 @@ include "header.php";
     <span class="stat"><b><?php echo $total_worn; ?></b><br>times worn</span>
 </p>
 
+<h2>Most worn outfits</h2>
+
+<?php
+$result = mysqli_query($conn, "SELECT * FROM outfits WHERE user_id = $user_id ORDER BY worn_count DESC");
+
+if (mysqli_num_rows($result) == 0) {
+    echo "<p>No outfits yet.</p>";
+} else {
+    echo "<table>
+    <tr>
+        <th>OUTFIT</th>
+        <th>TIMES WORN</th>
+    </tr>";
+
+    while ($row = mysqli_fetch_assoc($result)) {
+        echo "<tr>
+            <td>" . htmlspecialchars($row["name"]) . "</td>
+            <td>" . $row["worn_count"] . "</td>
+        </tr>";
+    }
+
+    echo "</table>";
+}
+?>
+
 <h2>Times worn per item</h2>
 
-<table>
-<?php while ($item = mysqli_fetch_assoc($items)) { ?>
+<?php
+$result = mysqli_query($conn, "SELECT * FROM items WHERE user_id = $user_id ORDER BY name");
+
+if (mysqli_num_rows($result) == 0) {
+    echo "<p>No items yet.</p>";
+} else {
+    echo "<table>
     <tr>
-        <td><?php echo htmlspecialchars($item['name']); ?></td>
-        <td>
-            <!-- Her giyim 30 piksel uzunluğunda bir çubuk -->
-            <div class="bar" style="width: <?php echo $item['worn'] * 30; ?>px;"></div>
-        </td>
-        <td><?php echo $item['worn']; ?></td>
-    </tr>
-<?php } ?>
-</table>
+        <th>ITEM</th>
+        <th></th>
+        <th>TIMES WORN</th>
+    </tr>";
 
-<h2>Items per category</h2>
+    while ($row = mysqli_fetch_assoc($result)) {
+        $id = $row["id"];
 
-<table>
-    <tr><th>Category</th><th>Items</th></tr>
-<?php while ($row = mysqli_fetch_assoc($categories)) { ?>
-    <tr><td><?php echo $row['category']; ?></td><td><?php echo $row['total']; ?></td></tr>
-<?php } ?>
-</table>
+        // Bu kıyafetin içinde olduğu kombinlerin giyilme sayılarını topla
+        $worn_result = mysqli_query($conn, "SELECT SUM(worn_count) AS worn FROM outfits
+            WHERE top_id = $id OR bottom_id = $id OR shoes_id = $id");
+        $worn_row = mysqli_fetch_assoc($worn_result);
+        $worn = (int) $worn_row["worn"];
+
+        // Her giyilme 30 piksel uzunluğunda bir çubuk
+        echo "<tr>
+            <td>" . htmlspecialchars($row["name"]) . "</td>
+            <td><div class='bar' style='width: " . ($worn * 30) . "px;'></div></td>
+            <td>" . $worn . "</td>
+        </tr>";
+    }
+
+    echo "</table>";
+}
+?>
 
 </div>
 </body>

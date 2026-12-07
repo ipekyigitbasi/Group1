@@ -13,6 +13,7 @@ if (isset($_POST['username'])) {
     // Bu kullanıcı adı alınmış mı?
     $result = mysqli_query($conn, "SELECT id FROM users WHERE username = '$username'");
 
+    // JavaScript de kontrol ediyor ama JS kapalıysa diye PHP'de tekrar kontrol ediyoruz
     if (strlen($username) < 3) {
         $error = "Username must be at least 3 characters.";
     } elseif (strlen($password) < 6) {
@@ -41,20 +42,59 @@ if (isset($_POST['username'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Register - Digital Wardrobe</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+        // Derste yazdığımız kontrol: şifreler aynıysa formu gönder, değilse uyar
+        function kontrolet() {
+            var pa1 = document.getElementById("password").value;
+            var pa2 = document.getElementById("password2").value;
+
+            if (pa1.length < 6) {
+                document.getElementById("durum").innerText = "Password must be at least 6 characters.";
+            } else if (pa1 === pa2) {
+                document.regform.submit();   // yolla
+            } else {
+                // yollama
+                document.getElementById("durum").innerText = "Passwords do not match.";
+                document.getElementById("password").value = "";
+                document.getElementById("password2").value = "";
+                document.regform.password.focus();
+            }
+        }
+    </script>
 </head>
 <body>
 
 <div class="box">
     <h1>Digital Wardrobe</h1>
-    <h2>Register</h2>
+    <h2>REGISTER</h2>
 
-    <?php if ($error != "") { echo "<p class='error'>$error</p>"; } ?>
+    <?php
+    if ($error != "") {
+        echo "<p class='error'>$error</p>";
+    }
+    ?>
+    <p class="error" id="durum"></p>
 
-    <form method="post">
-        <p>Username:<br><input type="text" name="username" required></p>
-        <p>Password (min. 6 characters):<br><input type="password" name="password" required></p>
-        <p>Password again:<br><input type="password" name="password2" required></p>
-        <p><button type="submit">Register</button></p>
+    <form name="regform" method="post">
+        <table>
+            <tr>
+                <td>USERNAME</td>
+                <td><input type="text" name="username" id="username"></td>
+            </tr>
+            <tr>
+                <td>PASSWORD</td>
+                <td><input type="password" name="password" id="password"></td>
+            </tr>
+            <tr>
+                <td>PASSWORD (AGAIN)</td>
+                <td><input type="password" name="password2" id="password2"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <!-- type="button": form direkt gitmesin, önce kontrolet() çalışsın -->
+                <td><input type="button" value="REGISTER" onclick="kontrolet()"></td>
+            </tr>
+        </table>
     </form>
 
     <p>Already have an account? <a href="index.php">Login</a></p>

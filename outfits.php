@@ -1,6 +1,6 @@
 <?php
 // outfits.php [Kişi 4]
-// Saved Outfits: kayıtlı kombinler, "Worn today" ve silme.
+// Saved Outfits: kayıtlı kombinler tablo olarak, "Worn today" ve silme.
 include "db.php";
 
 if (!isset($_SESSION['user_id'])) {
@@ -10,15 +10,11 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id = (int) $_SESSION['user_id'];
 
-// ---------- "WORN TODAY" ----------
+// ---------- "WORN TODAY": giyilme sayısını 1 artır ----------
 if (isset($_POST['worn_id'])) {
     $id = (int) $_POST['worn_id'];
-
-    // Kombin bu kullanıcının mı?
-    $check = mysqli_query($conn, "SELECT id FROM outfits WHERE id = $id AND user_id = $user_id");
-    if (mysqli_num_rows($check) == 1) {
-        mysqli_query($conn, "INSERT INTO wear_logs (outfit_id, worn_date) VALUES ($id, CURDATE())");
-    }
+    // "AND user_id" sayesinde sadece kendi kombinini değiştirebilir
+    mysqli_query($conn, "UPDATE outfits SET worn_count = worn_count + 1 WHERE id = $id AND user_id = $user_id");
     header("Location: outfits.php");
     exit;
 }
@@ -26,20 +22,10 @@ if (isset($_POST['worn_id'])) {
 // ---------- SİLME ----------
 if (isset($_POST['delete_id'])) {
     $id = (int) $_POST['delete_id'];
-    // Parçaları ve giyim kayıtları veritabanında otomatik silinir (ON DELETE CASCADE)
     mysqli_query($conn, "DELETE FROM outfits WHERE id = $id AND user_id = $user_id");
     header("Location: outfits.php");
     exit;
 }
-
-// Kombinler + kaç kez giyildikleri
-$outfits = mysqli_query($conn, "SELECT outfits.id, outfits.name, COUNT(wear_logs.id) AS worn,
-        MAX(wear_logs.worn_date) AS last_worn
-    FROM outfits
-    LEFT JOIN wear_logs ON wear_logs.outfit_id = outfits.id
-    WHERE outfits.user_id = $user_id
-    GROUP BY outfits.id, outfits.name
-    ORDER BY outfits.id DESC");
 
 include "header.php";
 ?>
@@ -48,49 +34,61 @@ include "header.php";
 
 <p><a href="outfit_builder.php" class="button">+ New Outfit</a></p>
 
-<?php if (mysqli_num_rows($outfits) == 0) { ?>
-    <p>No saved outfits yet.</p>
-<?php } ?>
+<?php
+$result = mysqli_query($conn, "SELECT * FROM outfits WHERE user_id = $user_id ORDER BY id DESC");
 
-<?php while ($outfit = mysqli_fetch_assoc($outfits)) { ?>
-    <div class="outfit">
-        <h3><?php echo htmlspecialchars($outfit['name']); ?></h3>
+if (mysqli_num_rows($result) == 0) {
+    echo "<p>No saved outfits yet.</p>";
+} else {
+    echo "<table>
+    <tr>
+        <th>OUTFIT</th>
+        <th>TOP</th>
+        <th>BOTTOM</th>
+        <th>SHOES</th>
+        <th>WORN</th>
+        <th></th>
+    </tr>";
 
-        <?php
-        // Bu kombinin parçaları (JOIN)
-        $outfit_id = $outfit['id'];
-        $items = mysqli_query($conn, "SELECT items.* FROM items
-            JOIN outfit_items ON outfit_items.item_id = items.id
-            WHERE outfit_items.outfit_id = $outfit_id");
+    while ($row = mysqli_fetch_assoc($result)) {
+        echo "<tr>";
+        echo "<td><b>" . htmlspecialchars($row["name"]) . "</b></td>";
 
-        while ($item = mysqli_fetch_assoc($items)) {
-            echo "<div class='small-card'>";
-            if ($item['photo'] != "") {
-                echo "<img src='uploads/" . $item['photo'] . "'><br>";
-            } else {
-                echo "<div class='no-photo'>No photo</div>";
+        // Kombinin üç parçasını sırayla göster
+        $pieces = [$row["top_id"], $row["bottom_id"], $row["shoes_id"]];
+
+        foreach ($pieces as $item_id) {
+            $item_result = mysqli_query($conn, "SELECT * FROM items WHERE id = $item_id");
+            $item = mysqli_fetch_assoc($item_result);
+
+            echo "<td>";
+            if ($item["photo"] != "") {
+                echo "<img src='uploads/" . $item["photo"] . "' class='thumb'><br>";
             }
-            echo htmlspecialchars($item['name']);
-            echo "</div>";
+            echo htmlspecialchars($item["name"]);
+            echo "</td>";
         }
-        ?>
 
-        <p>
-            Worn <b><?php echo $outfit['worn']; ?></b> times.
-            Last worn: <?php if ($outfit['last_worn']) { echo $outfit['last_worn']; } else { echo "never"; } ?>
-        </p>
+        echo "<td>" . $row["worn_count"] . " times</td>";
 
-        <form method="post" class="inline">
-            <input type="hidden" name="worn_id" value="<?php echo $outfit['id']; ?>">
-            <button type="submit">Worn today</button>
-        </form>
+        // Butonlar
+        echo "<td>";
+        echo "<form method='post' class='inline'>
+                <input type='hidden' name='worn_id' value='" . $row["id"] . "'>
+                <input type='submit' value='Worn today'>
+              </form> ";
+        echo "<form method='post' class='inline' onsubmit=\"return confirm('Delete this outfit?');\">
+                <input type='hidden' name='delete_id' value='" . $row["id"] . "'>
+                <input type='submit' value='Delete' class='small'>
+              </form>";
+        echo "</td>";
 
-        <form method="post" class="inline" onsubmit="return confirm('Delete this outfit?');">
-            <input type="hidden" name="delete_id" value="<?php echo $outfit['id']; ?>">
-            <button type="submit" class="small">Delete</button>
-        </form>
-    </div>
-<?php } ?>
+        echo "</tr>";
+    }
+
+    echo "</table>";
+}
+?>
 
 </div>
 </body>

@@ -1,38 +1,34 @@
 <?php
-// index.php [Kişi 2]
-// Login sayfası. localhost/Group1 açılınca ilk bu sayfa gelir.
 include "db.php";
 
-// Zaten giriş yaptıysa direkt gardıroba git
-if (isset($_SESSION['user_id'])) {
-    header("Location: wardrobe.php");
-    exit;
-}
-
-$error = "";
-
-// Form gönderildi mi?
+//Form gönderildiğinde giriş yapan kullanıcıyı veritabanında arıyor
 if (isset($_POST['username'])) {
-    // mysqli_real_escape_string: SQL injection'a karşı yazıyı güvenli yapar
-    $username = mysqli_real_escape_string($conn, $_POST['username']);
-    $password = $_POST['password'];
 
-    $result = mysqli_query($conn, "SELECT * FROM users WHERE username = '$username'");
-    $user = mysqli_fetch_assoc($result);
+    $un = $_POST['username'];   //post edilen username $un de saklanıyor
+    $pass = $_POST['password']; //post edilen password $pass de saklanıyor
+    $conn = mysqli_connect('localhost','abc','abc','group1');
 
-    // password_verify: yazılan şifre ile veritabanındaki hash'i karşılaştırır
-    if ($user && password_verify($password, $user['password'])) {
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['username'] = $user['username'];
+    if (!$conn) {
+    echo "veritabani failed kanka git manager.osx ten calistirda gel"; 
+    } else{
+        $query = "SELECT * FROM users WHERE username='".$un."' AND password='".$pass."'"; // users tablosunda bu kullanıcı adı VE bu şifre olan satırı ara
+        $result = mysqli_query($conn, $query); // sorguyu çalıştır
 
-        // Cookie: kullanıcı adını 30 gün hatırla, bir dahaki girişte kutuya otomatik gelsin
-        setcookie("user", $user['username'], time() + 60 * 60 * 24 * 30, "/");
+    if (mysqli_num_rows($result) > 0) {  
+                 
+        $user = mysqli_fetch_assoc($result);      // satır bulunduysa bilgileri ve bulunan satırı al
 
-        header("Location: wardrobe.php");
-        exit;
+        $_SESSION['user_id'] = $user['id'];       // diğer sayfa dosyaları bunu arıyorlar ve istiyorlar
+        $_SESSION['username'] = $user['username'];        // menüdeki "Welcome" yazısı burdaki usernamei alır
+        setcookie("user", $user['username'], time() + 3600, "/"); 
+
+        header("Location: wardrobe.php"); // My Wardrobe sayfasına götürür
+        exit;                             // sayfanın geri kalanını çalıştırma
+
     } else {
         $error = "Wrong username or password.";
     }
+    } 
 }
 
 // Cookie varsa kullanıcı adı kutusu dolu gelsin
@@ -41,11 +37,12 @@ if (isset($_COOKIE['user'])) {
     $remembered = htmlspecialchars($_COOKIE['user']);
 }
 ?>
+
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login - Digital Wardrobe</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -61,15 +58,24 @@ if (isset($_COOKIE['user'])) {
     }
     ?>
 
-    <form name="loginform" method="post">
+    <form method="post">
         <table>
             <tr>
                 <td>USERNAME</td>
-                <td><input type="text" name="username" value="<?php echo $remembered; ?>" required></td>
+                <td>
+                    <?php
+                    // Cookie varsa kullanıcı adı kutuya hazır gelsin
+                    if (isset($_COOKIE["user"])) {
+                        echo '<input name="username" type="text" value="' . $_COOKIE["user"] . '" required>';
+                    } else {
+                        echo '<input name="username" type="text" required>';
+                    }
+                    ?>
+                </td>
             </tr>
             <tr>
                 <td>PASSWORD</td>
-                <td><input type="password" name="password" required></td>
+                <td><input name="password" type="password" required></td>
             </tr>
             <tr>
                 <td></td>

@@ -1,5 +1,8 @@
 <?php
 
+session_start();
+$error = "";
+
 //Form gönderildiğinde giriş yapan kullanıcıyı veritabanında arıyor
 if (isset($_POST['username'])) {
 

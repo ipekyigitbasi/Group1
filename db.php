@@ -1,6 +1,6 @@
 <?php
-session_start(); //Kullanıcının oturumunu başlatır
-$conn = mysqli_connect("localhost","abc","abc","group1"); //Veritabanına bağlanır
+session_start(); //Kullanıcının oturumunu başlatır.
+$conn = mysqli_connect("localhost","abc","abc","group1"); //Veritabanına bağlanır.
 
 if(!$conn) { //Eğer bağlantı başarısız olursa.
     die("CONNECTION ERROR"); //Hata mesajı verir ve kodu durdurur. 

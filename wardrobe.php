@@ -1,113 +1,133 @@
 <?php
-// wardrobe.php [Kişi 1]
-// My Wardrobe: kullanıcının kıyafetlerini listeler ve filtreler.
-include "db.php";
-
-// Giriş yapılmadıysa login sayfasına gönder
-if (!isset($_SESSION['user_id'])) {
-    header("Location: index.php");
-    exit;
+include "db.php"; //Veritabanı bağlantısını dahil eder.
+//Kullanıcının giriş yapıp yapmadığını kontrol eder.
+if(!isset($_SESSION["user_id"])){
+    header("Location:login.php"); //Giriş yapılmadıysa  giriş sayfasına yönlendirir.
+    exit; //Kodun devamının çalışmasını durdurur.
 }
 
-$user_id = (int) $_SESSION['user_id'];
+$user_id = (int) $_SESSION["user_id"]; //Giriş yapan kullanıcının ID nuarasını alır.
 
-include "header.php";
+include "header.php"; //Sitenin üst menüsünü ve ortak tasarımını dahil eder.
 ?>
 
 <h1>My Wardrobe</h1>
 
-<p><a href="item.php" class="button">+ Add Item</a></p>
+<a href="item.php" class="button">Add Item</a> <!--Yeni kıyafet eklemek için item.php sayfasına yönelndirilir.-->
 
-<!-- Filtreler (sayfanın altındaki jQuery kodu çalıştırıyor) -->
-<p>
-    <select id="filter-category">
-        <option value="">All categories</option>
-        <option value="top">Top</option>
-        <option value="bottom">Bottom</option>
-        <option value="shoes">Shoes</option>
-        <option value="outerwear">Outerwear</option>
-        <option value="accessory">Accessory</option>
-    </select>
+<br><br>
+<!--Kategori filtresi-->
+<select id="category">
+    <option value="">All Categories</option>
+    <option value="top">Top</option>
+    <option value="bottom">Bottom</option>
+    <option value="shoes">Shoes</option>
+    <option value="outerwear">Outerwear</option>
+    <option value="accessory">Accessory</option>
+</select>
 
-    <select id="filter-color">
-        <option value="">All colors</option>
-        <option>Black</option>
-        <option>White</option>
-        <option>Grey</option>
-        <option>Beige</option>
-        <option>Brown</option>
-        <option>Blue</option>
-        <option>Navy</option>
-        <option>Green</option>
-        <option>Red</option>
-        <option>Pink</option>
-        <option>Yellow</option>
-        <option>Other</option>
-    </select>
+<select id="color">
+    <option value="">All Colors</option>
+    <option>Black</option>
+    <option>White</option>
+    <option>Grey</option>
+    <option>Beige</option>
+    <option>Brown</option>
+    <option>Blue</option>
+    <option>Navy</option>
+    <option>Green</option>
+    <option>Red</option>
+    <option>Pink</option>
+    <option>Yellow</option>
+    <option>Other</option>
+</select>
 
-    <select id="filter-season">
-        <option value="">All seasons</option>
-        <option value="spring">Spring</option>
-        <option value="summer">Summer</option>
-        <option value="autumn">Autumn</option>
-        <option value="winter">Winter</option>
-    </select>
-</p>
+<select id="season">
+    <option value="">All Seasons</option>
+    <option value="spring">Spring</option>
+    <option value="summer">Summer</option>
+    <option value="autumn">Autumn</option>
+    <option value="winter">Winter</option>
+</select>
 
-<?php
-// Sadece bu kullanıcının kıyafetleri, en yeniler önce
-$result = mysqli_query($conn, "SELECT * FROM items WHERE user_id = $user_id ORDER BY id DESC");
-
-if (mysqli_num_rows($result) == 0) {
-    echo "<p>Your wardrobe is empty. Add your first item!</p>";
+<?php //Veritabanındaki items tablosundan kıyafetleri getirir.
+$sql = "SELECT * FROM items WHERE user_id=$user_id ORDER BY id DESC"; //WHERE ile sadece giriş yapan kullanıcının kıyafetlerini alır.
+$result = mysqli_query($conn,$sql);
+//Kullanıcının hiç kıyafeti yoksa ekrana mesaj yazdırır.
+if(mysqli_num_rows($result)==0){
+    echo "<p>Your wardrobe is empty. :( </p>";
 }
-
-while ($row = mysqli_fetch_assoc($result)) {
-    // data-... bilgileri filtre için
-    echo "<div class='card' data-category='" . $row["category"] . "' data-color='" . $row["color"] .
-         "' data-season='" . $row["season"] . "'>";
-
-    if ($row["photo"] != "") {
-        echo "<img src='uploads/" . $row["photo"] . "'>";
-    } else {
-        echo "<div class='no-photo'>No photo</div>";
+//Veritabanından gelen kıyafetleri tek tek okur.
+//Her kıyafeti ekranda göstermek için döngü kullanır.
+while($row = mysqli_fetch_assoc($result)){
+//Kıyafetin bilgilerini veritbanından alır.
+//htmlspecialchars özel HTML karakterlerini güvenli hale getirir.
+    $name = htmlspecialchars($row["name"],ENT_QUOTES);
+    $category = htmlspecialchars($row["category"],ENT_QUOTES);
+    $color = htmlspecialchars($row["color"],ENT_QUOTES);
+    $season = htmlspecialchars($row["season"],ENT_QUOTES);
+    $id = (int) $row["id"];
+//Her kıyafet için bir kart oluşturulur.
+//Kategori,renk ve mevsim bilgilerini filtreleme için saklar.
+    echo "<div class='card'
+    data-category='$category'
+    data-color='$color'
+    data-season='$season'>";
+//Kıyafetin fotoğrafı olup olmadığını kontrol eder.
+    if($row["photo"]!=""){
+        $photo = htmlspecialchars($row["photo"],ENT_QUOTES); //Fotoğrafın dosya adını alır.
+        echo "<img src='uploads/$photo'>"; //Fotoğraf varsa uploads klasöründen alır gösterir.
+    }else{
+        echo "<div class='no-photo'>No photo</div>"; //Fotoğraf yoksa No photo yazısını gösterir.
     }
 
-    echo "<b>" . htmlspecialchars($row["name"]) . "</b><br>";
-    echo "<small>" . $row["category"] . " - " . $row["color"] . " - " . $row["season"] . "</small><br>";
+    echo "<p>$name</p>"; //Kıyafetin adını ekrana yazdırır.
+    echo "<p>$category - $color - $season</p>"; //Kategori,ren,mevsim bilgilerini gösterir.
+//Edit bağlantısına basıldığında kıyafetin id numarasıyla item.php dosyasına gönderir.
+    echo "<a href='item.php?id=$id'>Edit</a>";
+ // Kıyafeti silmek için bir form oluşturur.
+    // POST yöntemiyle bilgileri item.php sayfasına gönderir.
+    // Hidden ile silinecek kıyafetin ID numarasını gizli olarak gönderir.
+    // Delete butonuna basıldığında kullanıcıdan onay ister.
+    echo "<form action='item.php' method='post' class='inline'>
+    <input type='hidden' name='delete_id' value='$id'>
+    <input type='submit' value='Delete'
+    onclick=\"return confirm('Delete this item?')\">
+    </form>";
 
-    // Edit linki ve Delete butonu (ikisi de item.php'ye gider)
-    echo "<a href='item.php?id=" . $row["id"] . "'>Edit</a> ";
-    echo "<form method='post' action='item.php' class='inline'
-          onsubmit=\"return confirm('Delete this item?');\">";
-    echo "<input type='hidden' name='delete_id' value='" . $row["id"] . "'>";
-    echo "<input type='submit' value='Delete' class='small'>";
-    echo "</form>";
-
-    echo "</div>";
+    echo "</div>"; //Kıyafet kartını kapatır.
 }
 ?>
 
 <script>
-// Bir filtre değişince kartları göster / gizle
-$("select").change(function () {
-    var category = $("#filter-category").val();
-    var color = $("#filter-color").val();
-    var season = $("#filter-season").val();
 
-    $(".card").each(function () {
-        var show = true;
+// Kategori, renk veya mevsim seçimi değiştiğinde çalışır
+$("#category, #color, #season").change(function(){
 
-        if (category != "" && $(this).data("category") != category) show = false;
-        if (color != "" && $(this).data("color") != color) show = false;
-        // "all" mevsimli kıyafetler her mevsimde görünsün
-        if (season != "" && $(this).data("season") != season && $(this).data("season") != "all") show = false;
+    var category = $("#category").val();// Kullanıcının seçtiği kategoriyi alır.
+    var color = $("#color").val();// Kullanıcının seçtiği rengi alır.
+    var season = $("#season").val(); // Kullanıcının seçtiği mevsimi alır.
+   // Sayfadaki bütün kıyafet kartlarını tek tek kontrol eder.
+    $(".card").each(function(){
 
-        if (show) {
-            $(this).show();
-        } else {
+        $(this).show();  // Başlangıçta kıyafeti gösterir.
+
+ // Kategori seçilmişse ve kıyafetin kategorisi farklıysa gizler.
+        if(category!="" && $(this).data("category")!=category){
             $(this).hide();
         }
+// Renk seçilmişse ve kıyafetin rengi farklıysa gizler.
+        if(color!="" && $(this).data("color")!=color){
+            $(this).hide();
+        }
+
+        // Mevsim seçilmişse ve kıyafetin mevsimi farklıysa gizler.
+        // All seasons olarak kaydedilen kıyafetler her mevsimde gösterilir.
+        if(season!="" && $(this).data("season")!=season
+        && $(this).data("season")!="all"){
+           $(this).hide(); // Seçilen filtreye uymayan kıyafeti gizler.
+        }
+
     });
 });
 </script>

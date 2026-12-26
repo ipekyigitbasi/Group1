@@ -42,14 +42,3 @@ information in the edit form.
 
 ### File
 jquery.min.js
-
-## AI Assistance
-
-### AI Tool
-ChatGPT
-
-### Usage
-ChatGPT was used to assist with debugging PHP and SQL
-code, fixing errors, CSS styling, color selection,
-and sample data preparation during the development
-process.

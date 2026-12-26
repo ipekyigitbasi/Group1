@@ -25,22 +25,22 @@ Tarih            | Kişi           | Süre (saat) | Ne yapıldı
 26.12.2026 15:23 | Dilay Öner     | 0.25        | wardrobe.php güncellendi
 26.12.2026 15:24 | Dilay Öner     | 0.25        | Test fotoğrafları kaldırıldı
 26.12.2026 15:36 | Ecem Sude K.   | 1.5         | header.php güncellendi
-26.12.2026 15:55 | İpek Yiğitbaşı | 0.5         | Fotoğraf yükleme kontrol edildi
-26.12.2026 16:00 | Ecem Sude K.   | 1.5         | style.css yeni tema ile güncellendi
+26.12.2026 15:55 | İpek Yiğitbaşı | 0.25        | Fotoğraf yükleme kontrol edildi
+26.12.2026 16:00 | Ecem Sude K.   | 2           | style.css yeni tema ile güncellendi
 26.12.2026 16:08 | İpek Yiğitbaşı | 0.25        | group1.sql düzenlendi
 26.12.2026 16:11 | İpek Yiğitbaşı | 0.25        | Küçük düzeltmeler
-26.12.2026 16:46 | İpek Yiğitbaşı | 0.5         | Küçük düzeltmeler
-26.12.2026 17:57 | İpek Yiğitbaşı | 0.5         | Register: 6 karakterden kısa şifre kontrolü düzeltildi
+26.12.2026 16:46 | İpek Yiğitbaşı | 0.25        | Küçük düzeltmeler
+26.12.2026 17:57 | İpek Yiğitbaşı | 0.25        | Register: 6 karakterden kısa şifre kontrolü düzeltildi
 26.12.2026 17:58 | İpek Yiğitbaşı | 0.25        | Register düzeltmesi tamamlandı
 26.12.2026 18:01 | İpek Yiğitbaşı | 0.25        | Demo fotoğrafları uploads klasörüne eklendi
 26.12.2026 18:29 | Ecem Sude K.   | 1           | Son düzenlemeler
-26.12.2026 18:47 | İpek Yiğitbaşı | 0.5         | Deneme / test
+26.12.2026 18:47 | İpek Yiğitbaşı | 0.25        | Deneme / test
 26.12.2026 18:58 | İpek Yiğitbaşı | 0.25        | Son test
  
 Kişi başına:
-  İpek Yiğitbaşı : 9.5 saat
+  İpek Yiğitbaşı : 8.5 saat
   Dilay Öner     : 7 saat
-  Ecem Sude K.   : 7 saat
+  Ecem Sude K.   : 7.5 saat
  
-Toplam: 23.5 saat
+Toplam: 23 saat
  

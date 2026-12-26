@@ -120,7 +120,6 @@ $("#category, #color, #season").change(function(){
     });
 });
 </script>
-
 </div>
 </body>
 </html>

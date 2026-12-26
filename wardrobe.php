@@ -49,6 +49,7 @@ include "header.php";
     <option value="autumn">Autumn</option>
     <option value="winter">Winter</option>
 </select>
+<br><br>
 
 <?php 
 $sql = "SELECT * FROM items WHERE user_id=$user_id ORDER BY id DESC"; 

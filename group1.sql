@@ -1,116 +1,62 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: localhost
--- Generation Time: Dec 07, 2026 at 12:49 PM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.2.4
+-- group1.sql [Kişi 1]
+-- Veritabanı yedeği: 3 tablo + test kullanıcısı.
+-- phpMyAdmin > Import ile yüklenir. DİKKAT: Tabloları silip baştan kurar.
+-- Test kullanıcısı: ipek / 123456
 
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
+CREATE DATABASE IF NOT EXISTS group1 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE group1;
 
+-- Önce bağlı tablolar silinir (eski sürümden kalan tablolar da)
+DROP TABLE IF EXISTS wear_logs;
+DROP TABLE IF EXISTS outfit_items;
+DROP TABLE IF EXISTS outfits;
+DROP TABLE IF EXISTS items;
+DROP TABLE IF EXISTS users;
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
+-- Kullanıcılar (şifre ders örneğindeki gibi düz yazı)
+CREATE TABLE users (
+    id       INT NOT NULL AUTO_INCREMENT,
+    username VARCHAR(50)  NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY username (username)          -- aynı kullanıcı adı iki kez olamaz
+) ENGINE=InnoDB;
 
---
--- Database: `group1`
---
+-- Kıyafetler (her kıyafet bir kullanıcıya ait)
+CREATE TABLE items (
+    id       INT NOT NULL AUTO_INCREMENT,
+    user_id  INT NOT NULL,
+    name     VARCHAR(100) NOT NULL,
+    category VARCHAR(20)  NOT NULL,         -- top, bottom, shoes, outerwear, accessory
+    color    VARCHAR(30)  NOT NULL,
+    season   VARCHAR(20)  NOT NULL,         -- all, spring, summer, autumn, winter
+    photo    VARCHAR(255) NOT NULL,         -- uploads/ içindeki dosya adı
+    PRIMARY KEY (id),
+    KEY user_id (user_id),                  -- UNIQUE değil: bir kullanıcının çok kıyafeti olabilir
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
 
--- --------------------------------------------------------
+-- Kombinler: üç parça ve kaç kez giyildiği aynı satırda
+CREATE TABLE outfits (
+    id         INT NOT NULL AUTO_INCREMENT,
+    user_id    INT NOT NULL,
+    name       VARCHAR(100) NOT NULL,
+    top_id     INT NOT NULL,
+    bottom_id  INT NOT NULL,
+    shoes_id   INT NOT NULL,
+    worn_count INT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    KEY user_id (user_id),
+    KEY top_id (top_id),
+    KEY bottom_id (bottom_id),
+    KEY shoes_id (shoes_id),
+    -- Kıyafet silinince onu kullanan kombinler de silinir
+    FOREIGN KEY (user_id)   REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (top_id)    REFERENCES items(id) ON DELETE CASCADE,
+    FOREIGN KEY (bottom_id) REFERENCES items(id) ON DELETE CASCADE,
+    FOREIGN KEY (shoes_id)  REFERENCES items(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
 
---
--- Table structure for table `items`
---
-
-CREATE TABLE `items` (
-  `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `name` varchar(100) NOT NULL,
-  `category` varchar(20) NOT NULL,
-  `color` varchar(30) NOT NULL,
-  `season` varchar(20) NOT NULL,
-  `photo` varchar(225) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `outfits`
---
-
-CREATE TABLE `outfits` (
-  `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `name` varchar(100) NOT NULL,
-  `top_id` int(11) NOT NULL,
-  `bottom_id` int(11) NOT NULL,
-  `shoes_id` int(11) NOT NULL,
-  `worn_count` int(11) NOT NULL DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `users`
---
-
-CREATE TABLE `users` (
-  `id` int(11) NOT NULL,
-  `username` varchar(50) NOT NULL,
-  `password` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `users`
---
-
-INSERT INTO `users` (`id`, `username`, `password`) VALUES
-(1, 'ipek', '$2y$10$Y6V6qNib3N9Ncvy8iB0YouSXwJbbUgR/Pq8j6lfkG29IPxU.K4Pf6');
-
---
--- Indexes for dumped tables
---
-
---
--- Indexes for table `items`
---
-ALTER TABLE `items`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `user_id` (`user_id`);
-
---
--- Indexes for table `outfits`
---
-ALTER TABLE `outfits`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `user_id` (`user_id`),
-  ADD KEY `top_id` (`top_id`),
-  ADD KEY `bottom_id` (`bottom_id`),
-  ADD KEY `shoes_id` (`shoes_id`);
-
---
--- Indexes for table `users`
---
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `UNIQUE` (`username`);
-
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `users`
---
-ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+-- Test kullanıcısı
+INSERT INTO users (id, username, password) VALUES
+(1, 'ipek', '123456');

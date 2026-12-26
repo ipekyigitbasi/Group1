@@ -10,7 +10,7 @@ if (isset($_POST['username'])) {
     $conn = mysqli_connect('localhost','abc','abc','group1');
 
     if (!$conn) {
-    echo "veritabani failed kanka git manager.osx ten calistirda gel"; 
+    echo "Database connection failed."; 
     } else{
         $query = "SELECT * FROM users WHERE username='".$un."' AND password='".$pass."'";
         $result = mysqli_query($conn, $query); 

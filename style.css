@@ -1,72 +1,61 @@
-/* Sayfanın genel görünümü */
 body {
-    background-color: #f5f0eb; /* Arka plan rengini belirler */
-    font-family: Arial; /* Yazı tipini belirler */
-    color: #493b32; /* Genel yazı rengini belirler */
-    margin: 0; /* Sayfanın kenarlarındaki boşlukları kaldırır */
+    background-color: #f5f0eb;
+    font-family: Arial;
+    color: #493b32;
+    margin: 0;
 }
 
-/* Üst menü */
 .header {
     background-color: #604c40;
-    padding: 20px; /* Menü içinde boşluk bırakır */
+    padding: 20px;
 }
 
-/* Projenin logosu */
 .logo {
     color: white;
-    font-size: 22px; /* Logo yazısının boyutunu belirler */
-    margin-right: 30px; /* Logo ile menü arasına boşluk koyar */
+    font-size: 22px;
+    margin-right: 30px;
 }
 
-/* Menüdeki bağlantılar */
 .header a {
     color: white;
-    margin-right: 15px; /* Linklerin arasına boşluk koyar */
+    margin-right: 15px;
 }
 
-/* Kullanıcıyı karşılama yazısı */
 .welcome {
     color: #f5f0eb;
     margin-right: 15px;
 }
 
-/* Sayfanın ana içerik alanı */
 .content {
-    width: 85%; /* Sayfanın genişliğinin %85'ini kullanır */
-    margin: 30px auto; /* İçerik alanını yatay olarak ortalar */
+    width: 85%;
+    margin: 30px auto;
     background-color: white;
-    padding: 20px; /* İç boşluk oluşturur */
-    border-radius: 10px; /* Köşeleri yuvarlatır */
+    padding: 20px;
+    border-radius: 10px;
 }
 
-/* Ana başlıklar */
 h1 {
     color: #604c40;
 }
 
-/* Alt başlıklar */
 h2 {
     color: #806451;
-    margin-top: 30px; /* Başlığın üstünde boşluk bırakır */
+    margin-top: 30px;
 }
 
-/* Login ve Register sayfalarının kutusu */
 .box {
     width: 350px;
     background-color: white;
-    margin: 60px auto; /* Kutuyu yatay olarak ortalar */
+    margin: 60px auto;
     padding: 20px;
-    border: 1px solid #ccc; /* İnce bir çerçeve oluşturur */
+    border: 1px solid #ccc;
     border-radius: 10px;
 }
 
-/* Login ve Register tablosunun hücreleri */
 .box td {
     background-color: white;
 }
 
-/* Veri giriş alanları ve açılır listeler */
 input, select {
     padding: 8px;
     margin: 5px;
@@ -74,7 +63,6 @@ input, select {
     border-radius: 5px;
 }
 
-/* Form butonları ve buton olarak kullanılan linkler */
 input[type="submit"], input[type="button"], .button {
     background-color: #806451;
     color: white;
@@ -83,37 +71,32 @@ input[type="submit"], input[type="button"], .button {
     border-radius: 5px;
 }
 
-/* Silme butonunu diğer butonlardan ayırır */
 input.small {
     background-color: #a65353;
     color: white;
     border-color: #a65353;
 }
 
-/* Hata mesajlarını kırmızı gösterir */
 .error {
     color: red;
 }
 
-/* Gardıroptaki kıyafetler ve kombin seçim kartları */
 .card, .choice {
-    display: inline-block; /* Kartların yan yana durmasını sağlar */
+    display: inline-block;
     background-color: #f5f0eb;
     border: 1px solid #ccc;
     border-radius: 8px;
     padding: 10px;
     margin: 5px;
-    width: 160px; /* Kartların genişliğini eşitler */
+    width: 160px;
 }
 
-/* Kıyafet ve kombin fotoğrafları */
 .card img, .choice img, .preview-box img {
     width: 140px;
     height: 140px;
-    object-fit: cover; /* Fotoğrafın oranını bozmadan alanı doldurur */
+    object-fit: cover;
 }
 
-/* Fotoğrafı olmayan kıyafetler için boş alan */
 .no-photo {
     width: 140px;
     height: 140px;
@@ -122,7 +105,6 @@ input.small {
     margin: auto;
 }
 
-/* Kıyafet ekleme ve düzenleme formu */
 .form {
     background-color: #f5f0eb;
     padding: 20px;
@@ -130,65 +112,55 @@ input.small {
     border-radius: 8px;
 }
 
-/* Yüklenen fotoğrafın önizleme boyutu */
 #preview {
     width: 150px;
 }
 
-/* Outfit Builder sayfasındaki kombin önizleme alanı */
 .preview-box {
     background-color: #f5f0eb;
-    border: 2px dashed #806451; /* Kesikli çerçeve oluşturur */
+    border: 2px dashed #806451;
     padding: 10px;
     margin-top: 15px;
 }
 
-/* Seçilen kombin parçalarını yan yana gösterir */
 .preview-box span {
     display: inline-block;
     margin: 5px;
 }
 
-/* Saved Outfits ve Stats sayfalarındaki tablolar */
 table {
-    width: 100%; /* Tablo bulunduğu alanın tamamını kullanır */
-    border-spacing: 3px; /* Hücreler arasında boşluk bırakır */
+    width: 100%;
+    border-spacing: 3px;
     margin-top: 20px;
 }
 
-/* Tablo başlıkları */
 th {
     background-color: #604c40;
     color: white;
     padding: 12px;
 }
 
-/* Tablo hücreleri */
 td {
     padding: 10px;
 }
 
-/* Çift numaralı satırların arka plan rengi */
 tr:nth-child(even) {
     background-color: #f5f0eb;
 }
 
-/* Tek numaralı satırların arka plan rengi */
 tr:nth-child(odd) {
     background-color: #e8ddd3;
 }
 
-/* Saved Outfits sayfasındaki küçük kıyafet fotoğrafları */
 .thumb {
     width: 80px;
     height: 80px;
-    object-fit: cover; /* Fotoğrafların orantısının bozulmasını önler */
+    object-fit: cover;
     margin: 5px;
 }
 
-/* Stats sayfasındaki toplam istatistik kutuları */
 .stat {
-    display: inline-block; /* İstatistik kutularını yan yana gösterir */
+    display: inline-block;
     background-color: #e8ddd3;
     padding: 20px;
     margin: 10px;
@@ -196,14 +168,12 @@ tr:nth-child(odd) {
     border-radius: 8px;
 }
 
-/* Kıyafetlerin giyilme sayılarını gösteren çubuk grafik */
 .bar {
     background-color: #a88770;
-    height: 20px; /* Grafik çubuğunun yüksekliğini belirler */
+    height: 20px;
     border-radius: 5px;
 }
 
-/* Sayfanın en alt kısmı */
 .footer {
     background-color: #604c40;
     color: white;

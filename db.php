@@ -1,9 +1,9 @@
 <?php
-session_start(); //Kullanıcının oturumunu başlatır.
-$conn = mysqli_connect("localhost","abc","abc","group1"); //Veritabanına bağlanır.
+session_start(); 
+$conn = mysqli_connect("localhost","abc","abc","group1"); 
 
-if(!$conn) { //Eğer bağlantı başarısız olursa.
-    die("CONNECTION ERROR"); //Hata mesajı verir ve kodu durdurur. 
+if(!$conn) { 
+    die("CONNECTION ERROR"); 
 }
-mysqli_set_charset($conn,"utf8mb4"); //Karakterin düzgün görüntülenmesini sağlar.
+mysqli_set_charset($conn,"utf8mb4"); 
 ?>

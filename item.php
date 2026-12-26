@@ -58,16 +58,15 @@ if (isset($_POST['name'])) {
     }
 
     // Yeni fotoğraf seçildiyse yükle
+        // Yeni fotoğraf seçildiyse uploads/ klasörüne kaydet
     if ($_FILES['photo']['name'] != "") {
-        $ext = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION));
+        $ext = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION)); // dosya uzantısı
 
-        if (!in_array($ext, ["jpg", "jpeg", "png", "gif", "webp"])) {
-            $error = "Only jpg, png, gif or webp photos.";
+        if (in_array($ext, ["jpg", "jpeg", "png", "gif", "webp"])) {   // sadece resim dosyaları
+            $photo = time() . "_" . rand(100, 999) . "." . $ext;   // çakışmasın diye yeni ad
+            move_uploaded_file($_FILES['photo']['tmp_name'], "uploads/" . $photo);
         }
-            if (!move_uploaded_file($_FILES['photo']['tmp_name'], "uploads/" . $photo)) {
-                $error = "Photo could not be uploaded.";
-            }
-        }
+    }
 
     if ($id == 0) {
             mysqli_query($conn, "INSERT INTO items (user_id, name, category, color, season, photo)
@@ -140,10 +139,12 @@ include "header.php";
             <td>PHOTO</td>
             <td><input type="file" name="photo" id="photo" accept="image/*"></td>
         </tr>
-        <tr>
-            <td></td>
-            <td><img id="preview" src="uploads/<?php echo $item['photo']; ?>" width="150"></td>
-        </tr>
+        <?php
+        // Düzenlenen kıyafetin fotoğrafı varsa göster
+        if ($item['photo'] != "") {
+            echo "<tr><td></td><td><img src='uploads/" . $item['photo'] . "' width='150'></td></tr>";
+        }
+        ?>
         <tr>
             <td></td>
             <td><input type="submit" value="SAVE"> <a href="wardrobe.php">Cancel</a></td>

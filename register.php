@@ -16,7 +16,7 @@ if (isset($_POST['username'])) { //form gönderilidimi bakıyor
     // JavaScript le form girdilerini kontrol ediyoruz
     if (strlen($username) == 0) {
         $error = "Please enter an username.";
-    } elseif (strlen($password) < 6) {
+    } elseif (strlen($password) < 3) {
         $error = "Password must be at least 6 characters.";
     } elseif ($password != $password2) {
         $error = "Passwords do not match.";

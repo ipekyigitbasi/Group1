@@ -1,7 +1,8 @@
 -- group1.sql [Kişi 1]
 -- Veritabanı yedeği: 3 tablo + test kullanıcısı.
 -- phpMyAdmin > Import ile yüklenir. DİKKAT: Tabloları silip baştan kurar.
--- Test kullanıcısı: ipek / 123456
+-- Veritabanı bağlantısı: abc / abc (db.php)
+-- Siteye giriş için test kullanıcısı: abc / abc
 
 CREATE DATABASE IF NOT EXISTS group1 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE group1;
@@ -57,6 +58,6 @@ CREATE TABLE outfits (
     FOREIGN KEY (shoes_id)  REFERENCES items(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Test kullanıcısı
+-- Test kullanıcısı (siteye giriş)
 INSERT INTO users (id, username, password) VALUES
-(1, 'ipek', '123456');
+(1, 'abc', 'abc');

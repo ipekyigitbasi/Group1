@@ -25,10 +25,10 @@ if (isset($_POST['username'])) { //form gönderilidimi bakıyor
         // Tüm koşulları gectıkten sonra gırılenlerı veritabanına kaydeder.
         $pass = mysqli_real_escape_string($conn, $password);
         mysqli_query($conn, "INSERT INTO users (username, password) VALUES ('$username', '$pass')");
-    }
     
-    header("Location: login.php");   // kayıt bitti, login sayfasına git
-    exit;
+        header("Location: login.php");   // kayıt bitti, login sayfasına git
+        exit;
+    }
 }
     
 

@@ -45,8 +45,8 @@ if (isset($_POST['username'])) {
             var pa1 = document.getElementById("password").value;
             var pa2 = document.getElementById("password2").value;
 
-            if (pa1.length < 6) {                       
-                document.getElementById("durum").innerText = "Password must be at least 6 characters.";
+            if (pa1.length < 3) {                       
+                document.getElementById("durum").innerText = "Password must be at least 3 characters.";
             } else if (pa1 === pa2) {                  
                 document.regform.submit();              
             } else {                                    

@@ -1,7 +1,6 @@
 <?php
 include "db.php";
 
-//giriş yapılı değilse direkt logine yönlendir
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit;
@@ -11,11 +10,9 @@ $user_id = $_SESSION['user_id'];
 
 
 
-// ---------- kıyafet silme ----------
 if (isset($_POST['delete_id'])) {
     $id = (int) $_POST['delete_id'];
 
-    // AND user_id  başkasının kıyafeti silnmez
     mysqli_query($conn, "DELETE FROM items WHERE id=$id AND user_id=$user_id");
 
     header("Location: wardrobe.php");
@@ -25,19 +22,16 @@ if (isset($_POST['delete_id'])) {
 
 
 
-// ---------- düzenleme  ----------
 $id = 0;
 
-// Boş form için varsayılan değerler
 $item = ["name" => "", "category" => "top", "color" => "Black", "season" => "all", "photo" => ""];
 
-// Düzenlemeyse kıyafeti veritabanından alır
 if (isset($_GET['id'])) {
     $id = (int) $_GET['id'];
     $result = mysqli_query($conn, "SELECT * FROM items WHERE id = $id AND user_id = $user_id");
     $item = mysqli_fetch_assoc($result);
 
-    if (!$item) { // kıyafet yoksa veya başkasınınsa
+    if (!$item) { 
         header("Location: wardrobe.php");
         exit;
     }
@@ -45,25 +39,23 @@ if (isset($_GET['id'])) {
 
 
 
-// ---------- yeni kaydediş ----------
 if (isset($_POST['name'])) {
     $name = mysqli_real_escape_string($conn, trim($_POST['name']));
     $category = mysqli_real_escape_string($conn, $_POST['category']);
     $color = mysqli_real_escape_string($conn, $_POST['color']);
     $season = mysqli_real_escape_string($conn, $_POST['season']);
-    $photo = $item['photo']; // fotoğraf değişmezse eskisi kalır
+    $photo = $item['photo']; 
 
     if ($name == "") {
         $error = "Please write a name.";
     }
 
-    // Yeni fotoğraf seçildiyse yükle
-        // Yeni fotoğraf seçildiyse uploads/ klasörüne kaydet
+    
     if ($_FILES['photo']['name'] != "") {
-        $ext = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION)); // dosya uzantısı
+        $ext = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION)); 
 
-        if (in_array($ext, ["jpg", "jpeg", "png", "gif", "webp"])) {   // sadece resim dosyaları
-            $photo = time() . "_" . rand(100, 999) . "." . $ext;   // çakışmasın diye yeni ad
+        if (in_array($ext, ["jpg", "jpeg", "png", "gif", "webp"])) {   
+            $photo = time() . "_" . rand(100, 999) . "." . $ext;   
             move_uploaded_file($_FILES['photo']['tmp_name'], "uploads/" . $photo);
         }
     }
@@ -140,7 +132,7 @@ include "header.php";
             <td><input type="file" name="photo" id="photo" accept="image/*"></td>
         </tr>
         <?php
-        // Düzenlenen kıyafetin fotoğrafı varsa göster
+        
         if ($item['photo'] != "") {
             echo "<tr><td></td><td><img src='uploads/" . $item['photo'] . "' width='150'></td></tr>";
         }
@@ -153,7 +145,7 @@ include "header.php";
 </form>
 
 <script>
-// Düzenlerken kıyafetin eski değerleri listelerde seçili gelsin
+
 $("#category").val("<?php echo $item['category']; ?>");
 $("#color").val("<?php echo $item['color']; ?>");
 $("#season").val("<?php echo $item['season']; ?>");

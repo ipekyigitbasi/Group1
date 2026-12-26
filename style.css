@@ -1,115 +1,132 @@
 body {
-    background-color: #f5f0eb;
-    font-family: Arial;
-    color: #493b32;
+    background-color: #faf6f2;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #342119;
     margin: 0;
 }
 
 .header {
-    background-color: #604c40;
+    background-color: #eedbd6;
     padding: 20px;
 }
 
 .logo {
-    color: white;
-    font-size: 22px;
+    color: #302019;
+    font-size: 25px;
     margin-right: 30px;
 }
 
 .header a {
-    color: white;
+    color: #342119;
     margin-right: 15px;
 }
 
 .welcome {
-    color: #f5f0eb;
+    color: #604339;
     margin-right: 15px;
 }
 
 .content {
-    width: 85%;
-    margin: 30px auto;
-    background-color: white;
+    width: 90%;
+    margin: 25px auto;
+    background-color: #fffaf7;
     padding: 20px;
-    border-radius: 10px;
+    border: 1px solid #e0cec6;
+    border-radius: 14px;
 }
 
 h1 {
-    color: #604c40;
+    color: #342119;
+    font-size: 36px;
 }
 
 h2 {
-    color: #806451;
-    margin-top: 30px;
+    color: #493027;
+    font-size: 29px;
+    margin-top: 20px;
+}
+
+a {
+    color: #704737;
 }
 
 .box {
     width: 350px;
-    background-color: white;
+    background-color: #fffaf7;
     margin: 60px auto;
     padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
+    border: 1px solid #dfc9c0;
+    border-radius: 14px;
 }
 
 .box td {
-    background-color: white;
+    background-color: #fffaf7;
 }
 
 input, select {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    background-color: #fffdfb;
+    color: #342119;
     padding: 8px;
     margin: 5px;
-    border: 1px solid #bba99b;
-    border-radius: 5px;
+    border: 1px solid #c9ada2;
+    border-radius: 8px;
 }
 
 input[type="submit"], input[type="button"], .button {
-    background-color: #806451;
+    background-color: #382218;
     color: white;
-    padding: 10px;
-    border: 1px solid #806451;
-    border-radius: 5px;
+    padding: 10px 16px;
+    border: 1px solid #382218;
+    border-radius: 8px;
 }
 
 input.small {
-    background-color: #a65353;
+    background-color: #874e4b;
     color: white;
-    border-color: #a65353;
+    border-color: #874e4b;
 }
 
 .error {
-    color: red;
+    color: #982f42;
 }
 
 .card, .choice {
     display: inline-block;
-    background-color: #f5f0eb;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 10px;
-    margin: 5px;
-    width: 160px;
+    background-color: #f3ebe5;
+    border: 1px solid #e3d2c8;
+    border-radius: 14px;
+    padding: 1%;
+    margin: 0.5%;
+    width: 16%;
 }
 
-.card img, .choice img, .preview-box img {
+.card img, .choice img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.preview-box img {
     width: 140px;
     height: 140px;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .no-photo {
-    width: 140px;
-    height: 140px;
-    background-color: #ddd;
-    color: gray;
+    width: 100%;
+    height: 180px;
+    background-color: #eaded8;
+    color: #684b40;
     margin: auto;
 }
 
 .form {
-    background-color: #f5f0eb;
+    background-color: #f6ece7;
     padding: 20px;
     width: 350px;
-    border-radius: 8px;
+    border-radius: 12px;
 }
 
 #preview {
@@ -117,8 +134,9 @@ input.small {
 }
 
 .preview-box {
-    background-color: #f5f0eb;
-    border: 2px dashed #806451;
+    background-color: #fffaf7;
+    border: 1px solid #d5bcb2;
+    border-radius: 12px;
     padding: 10px;
     margin-top: 15px;
 }
@@ -135,8 +153,8 @@ table {
 }
 
 th {
-    background-color: #604c40;
-    color: white;
+    background-color: #eedbd6;
+    color: #342119;
     padding: 12px;
 }
 
@@ -145,37 +163,37 @@ td {
 }
 
 tr:nth-child(even) {
-    background-color: #f5f0eb;
+    background-color: #fcf7f3;
 }
 
 tr:nth-child(odd) {
-    background-color: #e8ddd3;
+    background-color: #f3e9e3;
 }
 
 .thumb {
     width: 80px;
     height: 80px;
-    object-fit: cover;
+    object-fit: contain;
     margin: 5px;
 }
 
 .stat {
     display: inline-block;
-    background-color: #e8ddd3;
+    background-color: #f1dfda;
     padding: 20px;
     margin: 10px;
     width: 150px;
-    border-radius: 8px;
+    border-radius: 12px;
 }
 
 .bar {
-    background-color: #a88770;
+    background-color: #966f61;
     height: 20px;
     border-radius: 5px;
 }
 
 .footer {
-    background-color: #604c40;
-    color: white;
+    background-color: #eedbd6;
+    color: #342119;
     padding: 15px;
 }

@@ -1,16 +1,44 @@
-# Görsel Kaynakları  [Kişi 4]
+# Sources and AI Usage
 
-Sitede kullanılan her görsel AYNI GÜN buraya eklenir.
-Kendi çektiğimiz / çizdiğimiz görseller: **SELF-MADE**
-Yapay zekâ görselleri: aracın adı + kullanılan prompt
+## Clothing and Accessory Images
 
-<!-- Aşağıdaki satırlar örnektir; kendi görsellerinizle değiştirin. -->
+### Source
+AI-generated images using ChatGPT.
 
-| Dosya | Nerede kullanıldı | Kaynak | Not / Prompt |
-|-------|-------------------|--------|--------------|
-| images/logo.png | Header | SELF-MADE | İpek çizdi, Procreate'te dijitalleştirildi |
-| uploads/... | My Wardrobe, Outfit Builder | SELF-MADE | Kendi kıyafetlerimizin fotoğrafları |
-| images/login.png | Login sayfası | Yapay zekâ (araç adı) | Prompt: "..." |
+### AI Tool
+ChatGPT (Image Generation)
 
-## Kullanılan kütüphaneler
-- jQuery 3.7.1 — proje klasöründe jquery.min.js (jquery.com)
+### Prompt
+"Generate realistic clothing and accessory images
+on a plain white background, showing only the
+product without any models or additional objects."
+
+### Description
+Clothing, shoes, bags, and accessory images were
+generated using ChatGPT for the Digital Wardrobe
+project.
+
+### Usage
+The generated images are used as sample product
+images in the Digital Wardrobe application and
+stored in the uploads/fotolar folder.
+
+## JavaScript Library
+
+### Source
+jQuery 3.7.1
+
+### Website
+https://jquery.com/
+
+### Description
+jQuery is a JavaScript library used to simplify
+interactive features in web applications.
+
+### Usage
+We used jQuery to filter wardrobe items by category,
+color and season, and to display existing item
+information in the edit form.
+
+### File
+jquery.min.js

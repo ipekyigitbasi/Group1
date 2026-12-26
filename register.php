@@ -1,4 +1,5 @@
 <?php
+$error = "";
 
 if (isset($_POST['username'])) { //form gönderilidimi bakıyor
 

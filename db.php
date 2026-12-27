@@ -1,9 +1,11 @@
 <?php
-session_start(); 
-$conn = mysqli_connect("localhost","abc","abc","group1"); 
+session_start();
+include "config.php"; 
 
-if(!$conn) { 
-    die("CONNECTION ERROR"); 
+$conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+
+if (!$conn) {
+    die("CONNECTION ERROR");
 }
-mysqli_set_charset($conn,"utf8mb4"); 
+mysqli_set_charset($conn, "utf8mb4");
 ?>

@@ -1,4 +1,5 @@
 <?php
+include "db.php";  
 $error = "";
 
 if (isset($_POST['username'])) { 
@@ -71,7 +72,7 @@ if (isset($_POST['username'])) {
     ?>
     <p class="error" id="durum"></p> 
 
-    <form name="regform" method="post"> <!--name="regform" ile JavaScript formu bu isimle buluyor-->
+    <form name="regform" method="post"> 
         <table>
             <tr>
                 <td>USERNAME</td>
@@ -87,7 +88,6 @@ if (isset($_POST['username'])) {
             </tr>
             <tr>
                 <td></td>
-                <!-- type="button" koyunca form direkt gitmiyo, önce kontrolet() çalışıyo -->
                 <td><input type="button" value="REGISTER" onclick="kontrolet()"></td>
             </tr>
         </table>

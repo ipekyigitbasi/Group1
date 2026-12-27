@@ -66,7 +66,9 @@ if (mysqli_num_rows($result) > 0) {
 
         $sql = "SELECT SUM(worn_count) AS worn FROM outfits
                 WHERE user_id = $user_id
-                AND (top_id = $id OR bottom_id = $id OR shoes_id = $id)";
+                AND (top_id = $id OR bottom_id = $id
+                OR shoes_id = $id OR accessory_id = $id)";
+
         $item_result = mysqli_query($conn, $sql);
         $item = mysqli_fetch_assoc($item_result);
         $worn = (int) $item["worn"];

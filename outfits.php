@@ -42,6 +42,7 @@ if (mysqli_num_rows($result) > 0) {
               <th>TOP</th>
               <th>BOTTOM</th>
               <th>SHOES</th>
+              <th>ACCESSORY</th>
               <th>WORN</th>
               <th>ACTIONS</th>
           </tr>";
@@ -50,9 +51,16 @@ if (mysqli_num_rows($result) > 0) {
         $id = (int) $row["id"];
         echo "<tr><td>".htmlspecialchars($row["name"])."</td>";
 
-        $pieces = [$row["top_id"], $row["bottom_id"], $row["shoes_id"]];
+        $pieces = [$row["top_id"], $row["bottom_id"],
+                   $row["shoes_id"], $row["accessory_id"]];
 
-        for ($i = 0; $i < 3; $i++) {
+        for ($i = 0; $i < count($pieces); $i++) {
+
+            if ($pieces[$i] === null) {
+                echo "<td>None</td>";
+                continue;
+            }
+
             $item_id = (int) $pieces[$i];
             $sql = "SELECT name, photo FROM items
                     WHERE id = $item_id AND user_id = $user_id";

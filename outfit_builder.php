@@ -15,13 +15,16 @@ if (isset($_POST['outfit_name'])) {
     $top = (int) $_POST['top'];         
     $bottom = (int) $_POST['bottom'];
     $shoes = (int) $_POST['shoes'];
-
+    $accessory = (int) ($_POST['accessory'] ?? 0);
+    if ($accessory == 0) {
+        $accessory = "NULL";
+    }
     $result = mysqli_query($conn, "SELECT id FROM items WHERE user_id=$user_id AND (
         (id=$top AND category='top') OR (id=$bottom AND category='bottom') OR (id=$shoes AND category='shoes'))");
 
     if (mysqli_num_rows($result) == 3) {   
-        mysqli_query($conn, "INSERT INTO outfits (user_id, name, top_id, bottom_id, shoes_id, worn_count)
-            VALUES ($user_id, '$name', $top, $bottom, $shoes, 0)");
+        mysqli_query($conn, "INSERT INTO outfits (user_id, name, top_id, bottom_id, shoes_id, accessory_id, worn_count)
+    VALUES ($user_id, '$name', $top, $bottom, $shoes, $accessory, 0)");
         header("Location: outfits.php");   
         exit;
     } else {
@@ -39,7 +42,7 @@ include "header.php";
 <form method="post">
     <table>
         <?php
-        $categories = ["top", "bottom", "shoes"];
+        $categories = ["top", "bottom", "shoes","accessory"];
 
         foreach ($categories as $category) {
             echo "<tr><td>" . strtoupper($category) . "</td><td>";
@@ -50,7 +53,8 @@ include "header.php";
                 echo "You have no $category. <a href='item.php'>Add one</a>";
             } else {
 
-                echo "<select name='$category' required>";
+                $required = ($category == "accessory") ? "" : "required";
+                echo "<select name='$category' $required>";
                 echo "<option value=''>-- choose --</option>";
                 while ($row = mysqli_fetch_assoc($result)) {
                     echo "<option value='" . $row["id"] . "'>" . $row["name"] . "</option>";

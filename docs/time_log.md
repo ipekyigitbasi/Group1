@@ -63,16 +63,15 @@ Tarih            | Kişi             | Süre (saat) | Ne yapıldı
 26.12.2026       | Ecem § Dilay     | 0.5         | Kıyafet fotoğraflarının ChatGPT ile üretilmesi
 27.12.2026       | İpek Yiğitbaşı   | 0.75        | Rapor yazımı, ekran görüntüleri, son test ve RAR paketleme
  
-Kişi başına (1 + 2):
+Kişi başına:
   İpek Yiğitbaşı : 10.5 saat
   Dilay Öner     : 10 saat
   Ecem Sude K.   : 10 saat
  
-Toplam (1 + 2): 30.5 saat
+Toplam : 30.5 saat
  
  
 3) Aybige Özyurtkan
-Aybige'nin GitHub'da commit'i yoktur; bu tablo kendi tuttuğu çalışma kaydıdır.
  
 Tarih            | Kişi             | Süre (saat) | Ne yapıldı
 -----------------+------------------+-------------+---------------------------------------
@@ -86,5 +85,5 @@ Tarih            | Kişi             | Süre (saat) | Ne yapıldı
  
   Aybige Özyurtkan: 4 saat
  
-Genel toplam (1 + 2 + 3): 34.5 saat
+Genel toplam : 34.5 saat
  

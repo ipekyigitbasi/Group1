@@ -1,9 +1,9 @@
 Time Log
  
 1) GitHub commit history
-Directly exported from VS Code commit history.
+Dates and times are exported from the VS Code / GitHub commit history; durations are estimated.
  
-Date             | Student          | Time.       | Work
+Date             | Student          | Hours       | Work
 -----------------+------------------+-------------+-------------------------------------------------------------------
 04.12.2026 15:22 | İpek Yiğitbaşı   | 0.25        | GitHub reposu açıldı, ilk dosya (index.php)
 05.12.2026 19:16 | İpek Yiğitbaşı   | 0.25        | Proje dosyaları oluşturuldu
@@ -53,27 +53,28 @@ Date             | Student          | Time.       | Work
 27.12.2026 14:51 | Ecem Sude K.     | 0.5         | SQL dosyaları birleştirildi, aksesuar ve kayıtlı kombinler eklendi
 27.12.2026 16:20 | İpek Yiğitbaşı   | 0.25        | config.php eklendi, SQL export edildi, time log güncellendi
  
-2) Commit'e yansımayan çalışmalar
+2) Work not shown in commits
  
-Tarih            | Kişi             | Süre (saat) | Ne yapıldı
+Date             | Student          | Hours       | Work
 -----------------+------------------+-------------+-----------------------------------------------------------
 03.12.2026       | İpek Yiğitbaşı   | 0.5         | XAMPP, Git ve VS Code kurulumu, ders örneklerini inceleme
 03.12.2026       | Dilay Öner       | 0.5         | XAMPP, Git ve VS Code kurulumu, ders örneklerini inceleme
 03.12.2026       | Ecem Sude K.     | 0.5         | XAMPP, Git ve VS Code kurulumu, ders örneklerini inceleme
-26.12.2026       | Ecem § Dilay     | 0.5         | Kıyafet fotoğraflarının ChatGPT ile üretilmesi
-27.12.2026       | İpek Yiğitbaşı   | 0.75        | Rapor yazımı, ekran görüntüleri, son test ve RAR paketleme
+26.12.2026       | Ecem & Dilay     | 0.5         | Kıyafet fotoğraflarının ChatGPT ile üretilmesi
+27.12.2026       | İpek Yiğitbaşı   | 0.75        | Son test ve RAR paketleme
  
-Kişi başına:
-  İpek Yiğitbaşı : 10.5 saat
-  Dilay Öner     : 10 saat
-  Ecem Sude K.   : 10 saat
+Per student:
+  İpek Yiğitbaşı : 10 hours
+  Dilay Öner     : 10.25 hours
+  Ecem Sude K.   : 10.25 hours
  
-Toplam : 30.5 saat
+Total: 30.5 hours
  
  
 3) Aybige Özyurtkan
+Aybige has no commits on GitHub; this is her own work log.
  
-Tarih            | Kişi             | Süre (saat) | Ne yapıldı
+Date             | Student          | Hours       | Work
 -----------------+------------------+-------------+---------------------------------------
 -                | Aybige Özyurtkan | 0.5         | Created outfit_builder.php
 -                | Aybige Özyurtkan | 0.5         | Retrieved clothes from the database
@@ -83,7 +84,7 @@ Tarih            | Kişi             | Süre (saat) | Ne yapıldı
 -                | Aybige Özyurtkan | 0.75        | Implemented outfit saving
 -                | Aybige Özyurtkan | 0.5         | Created many-to-many relationship
  
-  Aybige Özyurtkan: 4 saat
+  Aybige Özyurtkan: 4 hours
  
-Genel toplam : 34.5 saat
+Overall total: 34.5 hours
  

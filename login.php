@@ -7,7 +7,6 @@ if (isset($_POST['username'])) {
 
     $un = $_POST['username'];   
     $pass = $_POST['password']; 
-    $conn = mysqli_connect('localhost','abc','abc','group1');
 
     if (!$conn) {
     echo "Database connection failed."; 

@@ -3,8 +3,6 @@ include "db.php";
 $error = "";
 
 if (isset($_POST['username'])) { 
-
-    $conn = mysqli_connect('localhost','abc','abc','group1');
     
     $username = mysqli_real_escape_string($conn, trim($_POST['username']));
     $password = $_POST['password'];
